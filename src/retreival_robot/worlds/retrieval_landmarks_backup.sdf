@@ -1,0 +1,2740 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <world name="retrieval_landmarks">
+    <plugin name="gz::sim::systems::Physics" filename="gz-sim-physics-system" />
+    <plugin name="gz::sim::systems::UserCommands" filename="gz-sim-user-commands-system" />
+    <plugin name="gz::sim::systems::SceneBroadcaster" filename="gz-sim-scene-broadcaster-system" />
+    <plugin name="gz::sim::systems::Sensors" filename="gz-sim-sensors-system" />
+    <gravity>0 0 -9.8</gravity>
+    <scene>
+      <ambient>0.7 0.7 0.7 1</ambient>
+      <background>0.85 0.88 0.92 1</background>
+    </scene>
+    <light type="directional" name="sun">
+      <pose>0 0 20 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.4 -0.4 -1</direction>
+    </light>
+    <model name="arena_floor">
+      <static>true</static>
+      <pose>0.00000 0.00000 -0.05000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>50.0000 50.0000 0.1000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>50.0000 50.0000 0.1000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.620 0.660 0.620 1.000</ambient>
+            <diffuse>0.620 0.660 0.620 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="wall_north">
+      <static>true</static>
+      <pose>0.00000 24.90000 0.75000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>50.0000 0.2000 1.5000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>50.0000 0.2000 1.5000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.500 0.500 0.550 1.000</ambient>
+            <diffuse>0.500 0.500 0.550 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="wall_south">
+      <static>true</static>
+      <pose>0.00000 -24.90000 0.75000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>50.0000 0.2000 1.5000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>50.0000 0.2000 1.5000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.500 0.500 0.550 1.000</ambient>
+            <diffuse>0.500 0.500 0.550 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="wall_east">
+      <static>true</static>
+      <pose>24.90000 0.00000 0.75000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.2000 50.0000 1.5000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.2000 50.0000 1.5000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.500 0.500 0.550 1.000</ambient>
+            <diffuse>0.500 0.500 0.550 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="wall_west">
+      <static>true</static>
+      <pose>-24.90000 0.00000 0.75000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.2000 50.0000 1.5000</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.2000 50.0000 1.5000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.500 0.500 0.550 1.000</ambient>
+            <diffuse>0.500 0.500 0.550 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_001">
+      <static>true</static>
+      <pose>-20.13850 -20.63000 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.900 0.250 0.250 1.000</ambient>
+            <diffuse>0.900 0.250 0.250 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_002">
+      <static>true</static>
+      <pose>-15.93000 -20.47140 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.700 0.350 1.000</ambient>
+            <diffuse>0.200 0.700 0.350 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_003">
+      <static>true</static>
+      <pose>-11.06080 -20.10860 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.450 0.900 1.000</ambient>
+            <diffuse>0.200 0.450 0.900 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_004">
+      <static>true</static>
+      <pose>-6.43630 -20.58040 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.950 0.750 0.150 1.000</ambient>
+            <diffuse>0.950 0.750 0.150 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_005">
+      <static>true</static>
+      <pose>-2.31250 -20.62620 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.700 0.350 0.850 1.000</ambient>
+            <diffuse>0.700 0.350 0.850 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_006">
+      <static>true</static>
+      <pose>2.02490 -20.24570 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.800 0.800 1.000</ambient>
+            <diffuse>0.200 0.800 0.800 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_007">
+      <static>true</static>
+      <pose>6.37120 -20.49090 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.900 0.250 0.250 1.000</ambient>
+            <diffuse>0.900 0.250 0.250 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_008">
+      <static>true</static>
+      <pose>11.36990 -20.21400 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.700 0.350 1.000</ambient>
+            <diffuse>0.200 0.700 0.350 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_009">
+      <static>true</static>
+      <pose>15.52640 -20.17860 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.450 0.900 1.000</ambient>
+            <diffuse>0.200 0.450 0.900 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_010">
+      <static>true</static>
+      <pose>20.49750 -20.64480 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.950 0.750 0.150 1.000</ambient>
+            <diffuse>0.950 0.750 0.150 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_011">
+      <static>true</static>
+      <pose>-20.00530 -15.59150 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.700 0.350 0.850 1.000</ambient>
+            <diffuse>0.700 0.350 0.850 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_012">
+      <static>true</static>
+      <pose>-15.87780 -16.02560 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.800 0.800 1.000</ambient>
+            <diffuse>0.200 0.800 0.800 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_013">
+      <static>true</static>
+      <pose>-10.88420 -15.88070 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.900 0.250 0.250 1.000</ambient>
+            <diffuse>0.900 0.250 0.250 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_014">
+      <static>true</static>
+      <pose>-7.07580 -16.07260 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.700 0.350 1.000</ambient>
+            <diffuse>0.200 0.700 0.350 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_015">
+      <static>true</static>
+      <pose>-1.97200 -15.66700 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.450 0.900 1.000</ambient>
+            <diffuse>0.200 0.450 0.900 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_016">
+      <static>true</static>
+      <pose>2.49570 -15.56620 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.950 0.750 0.150 1.000</ambient>
+            <diffuse>0.950 0.750 0.150 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_017">
+      <static>true</static>
+      <pose>6.77900 -15.37150 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.700 0.350 0.850 1.000</ambient>
+            <diffuse>0.700 0.350 0.850 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_018">
+      <static>true</static>
+      <pose>11.15280 -15.70840 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.800 0.800 1.000</ambient>
+            <diffuse>0.200 0.800 0.800 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_019">
+      <static>true</static>
+      <pose>16.01350 -15.65520 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.900 0.250 0.250 1.000</ambient>
+            <diffuse>0.900 0.250 0.250 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_020">
+      <static>true</static>
+      <pose>20.53940 -15.68810 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.700 0.350 1.000</ambient>
+            <diffuse>0.200 0.700 0.350 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_021">
+      <static>true</static>
+      <pose>-20.08630 -11.61330 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.450 0.900 1.000</ambient>
+            <diffuse>0.200 0.450 0.900 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_022">
+      <static>true</static>
+      <pose>-15.96770 -11.41850 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.950 0.750 0.150 1.000</ambient>
+            <diffuse>0.950 0.750 0.150 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_023">
+      <static>true</static>
+      <pose>-11.58620 -11.46380 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.700 0.350 0.850 1.000</ambient>
+            <diffuse>0.700 0.350 0.850 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_024">
+      <static>true</static>
+      <pose>-7.06920 -11.42760 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.800 0.800 1.000</ambient>
+            <diffuse>0.200 0.800 0.800 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_025">
+      <static>true</static>
+      <pose>-2.14150 -11.35810 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.900 0.250 0.250 1.000</ambient>
+            <diffuse>0.900 0.250 0.250 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_026">
+      <static>true</static>
+      <pose>2.14610 -11.48240 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.700 0.350 1.000</ambient>
+            <diffuse>0.200 0.700 0.350 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_027">
+      <static>true</static>
+      <pose>6.56360 -10.90070 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.450 0.900 1.000</ambient>
+            <diffuse>0.200 0.450 0.900 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_028">
+      <static>true</static>
+      <pose>11.36840 -11.16270 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.950 0.750 0.150 1.000</ambient>
+            <diffuse>0.950 0.750 0.150 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_029">
+      <static>true</static>
+      <pose>15.48690 -11.06670 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.700 0.350 0.850 1.000</ambient>
+            <diffuse>0.700 0.350 0.850 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_030">
+      <static>true</static>
+      <pose>19.98070 -11.34640 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.800 0.800 1.000</ambient>
+            <diffuse>0.200 0.800 0.800 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_031">
+      <static>true</static>
+      <pose>-19.85840 -6.63800 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.900 0.250 0.250 1.000</ambient>
+            <diffuse>0.900 0.250 0.250 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_032">
+      <static>true</static>
+      <pose>-15.70440 -6.60230 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.700 0.350 1.000</ambient>
+            <diffuse>0.200 0.700 0.350 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_033">
+      <static>true</static>
+      <pose>-10.97570 -6.52920 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.450 0.900 1.000</ambient>
+            <diffuse>0.200 0.450 0.900 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_034">
+      <static>true</static>
+      <pose>-6.96680 -7.12430 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.950 0.750 0.150 1.000</ambient>
+            <diffuse>0.950 0.750 0.150 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_035">
+      <static>true</static>
+      <pose>-2.39760 -6.93580 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.700 0.350 0.850 1.000</ambient>
+            <diffuse>0.700 0.350 0.850 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_036">
+      <static>true</static>
+      <pose>2.01880 -6.39570 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.800 0.800 1.000</ambient>
+            <diffuse>0.200 0.800 0.800 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_037">
+      <static>true</static>
+      <pose>7.05110 -6.89830 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.900 0.250 0.250 1.000</ambient>
+            <diffuse>0.900 0.250 0.250 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_038">
+      <static>true</static>
+      <pose>11.37440 -6.83350 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.700 0.350 1.000</ambient>
+            <diffuse>0.200 0.700 0.350 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_039">
+      <static>true</static>
+      <pose>16.08160 -6.78290 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.450 0.900 1.000</ambient>
+            <diffuse>0.200 0.450 0.900 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_040">
+      <static>true</static>
+      <pose>20.06190 -6.95270 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.950 0.750 0.150 1.000</ambient>
+            <diffuse>0.950 0.750 0.150 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_041">
+      <static>true</static>
+      <pose>-20.20090 -2.43980 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.700 0.350 0.850 1.000</ambient>
+            <diffuse>0.700 0.350 0.850 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_042">
+      <static>true</static>
+      <pose>-15.68230 -1.93170 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.800 0.800 1.000</ambient>
+            <diffuse>0.200 0.800 0.800 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_043">
+      <static>true</static>
+      <pose>-11.33050 -2.47450 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.900 0.250 0.250 1.000</ambient>
+            <diffuse>0.900 0.250 0.250 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_044">
+      <static>true</static>
+      <pose>-6.35200 -2.24240 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.700 0.350 1.000</ambient>
+            <diffuse>0.200 0.700 0.350 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_045">
+      <static>true</static>
+      <pose>-2.57730 -2.61230 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.450 0.900 1.000</ambient>
+            <diffuse>0.200 0.450 0.900 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_046">
+      <static>true</static>
+      <pose>1.93770 -2.14800 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.950 0.750 0.150 1.000</ambient>
+            <diffuse>0.950 0.750 0.150 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_047">
+      <static>true</static>
+      <pose>6.98370 -2.31230 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.700 0.350 0.850 1.000</ambient>
+            <diffuse>0.700 0.350 0.850 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_048">
+      <static>true</static>
+      <pose>10.90080 -2.34470 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.800 0.800 1.000</ambient>
+            <diffuse>0.200 0.800 0.800 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_049">
+      <static>true</static>
+      <pose>16.14690 -2.22670 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.900 0.250 0.250 1.000</ambient>
+            <diffuse>0.900 0.250 0.250 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_050">
+      <static>true</static>
+      <pose>20.62690 -1.96140 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.700 0.350 1.000</ambient>
+            <diffuse>0.200 0.700 0.350 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_051">
+      <static>true</static>
+      <pose>-20.64080 2.42660 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.450 0.900 1.000</ambient>
+            <diffuse>0.200 0.450 0.900 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_052">
+      <static>true</static>
+      <pose>-15.60460 2.27960 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.950 0.750 0.150 1.000</ambient>
+            <diffuse>0.950 0.750 0.150 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_053">
+      <static>true</static>
+      <pose>-11.43650 2.36280 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.700 0.350 0.850 1.000</ambient>
+            <diffuse>0.700 0.350 0.850 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_054">
+      <static>true</static>
+      <pose>-7.06080 2.19780 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.800 0.800 1.000</ambient>
+            <diffuse>0.200 0.800 0.800 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_055">
+      <static>true</static>
+      <pose>-2.28700 2.61310 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.900 0.250 0.250 1.000</ambient>
+            <diffuse>0.900 0.250 0.250 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_056">
+      <static>true</static>
+      <pose>2.55070 2.06070 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.700 0.350 1.000</ambient>
+            <diffuse>0.200 0.700 0.350 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_057">
+      <static>true</static>
+      <pose>6.75050 1.99290 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.450 0.900 1.000</ambient>
+            <diffuse>0.200 0.450 0.900 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_058">
+      <static>true</static>
+      <pose>11.58010 2.54640 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.950 0.750 0.150 1.000</ambient>
+            <diffuse>0.950 0.750 0.150 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_059">
+      <static>true</static>
+      <pose>15.58880 2.36120 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.700 0.350 0.850 1.000</ambient>
+            <diffuse>0.700 0.350 0.850 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_060">
+      <static>true</static>
+      <pose>20.33720 1.97230 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.800 0.800 1.000</ambient>
+            <diffuse>0.200 0.800 0.800 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_061">
+      <static>true</static>
+      <pose>-20.04000 6.78150 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.900 0.250 0.250 1.000</ambient>
+            <diffuse>0.900 0.250 0.250 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_062">
+      <static>true</static>
+      <pose>-15.52710 6.77430 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.700 0.350 1.000</ambient>
+            <diffuse>0.200 0.700 0.350 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_063">
+      <static>true</static>
+      <pose>-11.64950 6.60930 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.450 0.900 1.000</ambient>
+            <diffuse>0.200 0.450 0.900 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_064">
+      <static>true</static>
+      <pose>-7.13440 7.09330 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.950 0.750 0.150 1.000</ambient>
+            <diffuse>0.950 0.750 0.150 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_065">
+      <static>true</static>
+      <pose>-1.94700 7.01530 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.700 0.350 0.850 1.000</ambient>
+            <diffuse>0.700 0.350 0.850 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_066">
+      <static>true</static>
+      <pose>2.09600 6.39630 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.800 0.800 1.000</ambient>
+            <diffuse>0.200 0.800 0.800 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_067">
+      <static>true</static>
+      <pose>7.05240 7.10760 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.900 0.250 0.250 1.000</ambient>
+            <diffuse>0.900 0.250 0.250 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_068">
+      <static>true</static>
+      <pose>10.91850 6.73880 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.700 0.350 1.000</ambient>
+            <diffuse>0.200 0.700 0.350 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_069">
+      <static>true</static>
+      <pose>15.40540 6.95850 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.450 0.900 1.000</ambient>
+            <diffuse>0.200 0.450 0.900 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_070">
+      <static>true</static>
+      <pose>20.46270 6.45270 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.950 0.750 0.150 1.000</ambient>
+            <diffuse>0.950 0.750 0.150 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_071">
+      <static>true</static>
+      <pose>-20.26980 11.28980 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.700 0.350 0.850 1.000</ambient>
+            <diffuse>0.700 0.350 0.850 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_072">
+      <static>true</static>
+      <pose>-15.93800 11.54790 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.800 0.800 1.000</ambient>
+            <diffuse>0.200 0.800 0.800 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_073">
+      <static>true</static>
+      <pose>-11.31150 11.01940 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.900 0.250 0.250 1.000</ambient>
+            <diffuse>0.900 0.250 0.250 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_074">
+      <static>true</static>
+      <pose>-6.71860 11.43390 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.700 0.350 1.000</ambient>
+            <diffuse>0.200 0.700 0.350 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_075">
+      <static>true</static>
+      <pose>-2.48910 11.09940 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.450 0.900 1.000</ambient>
+            <diffuse>0.200 0.450 0.900 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_076">
+      <static>true</static>
+      <pose>2.64610 11.36990 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.950 0.750 0.150 1.000</ambient>
+            <diffuse>0.950 0.750 0.150 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_077">
+      <static>true</static>
+      <pose>6.70050 11.26410 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.700 0.350 0.850 1.000</ambient>
+            <diffuse>0.700 0.350 0.850 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_078">
+      <static>true</static>
+      <pose>10.94680 11.02980 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.800 0.800 1.000</ambient>
+            <diffuse>0.200 0.800 0.800 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_079">
+      <static>true</static>
+      <pose>15.62050 11.32060 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.900 0.250 0.250 1.000</ambient>
+            <diffuse>0.900 0.250 0.250 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_080">
+      <static>true</static>
+      <pose>20.03410 11.02620 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.700 0.350 1.000</ambient>
+            <diffuse>0.200 0.700 0.350 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_081">
+      <static>true</static>
+      <pose>-20.59320 15.85490 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.450 0.900 1.000</ambient>
+            <diffuse>0.200 0.450 0.900 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_082">
+      <static>true</static>
+      <pose>-15.96680 16.07430 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.950 0.750 0.150 1.000</ambient>
+            <diffuse>0.950 0.750 0.150 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_083">
+      <static>true</static>
+      <pose>-10.96230 15.40670 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.700 0.350 0.850 1.000</ambient>
+            <diffuse>0.700 0.350 0.850 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_084">
+      <static>true</static>
+      <pose>-6.95960 15.88520 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.800 0.800 1.000</ambient>
+            <diffuse>0.200 0.800 0.800 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_085">
+      <static>true</static>
+      <pose>-2.47860 15.45580 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.900 0.250 0.250 1.000</ambient>
+            <diffuse>0.900 0.250 0.250 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_086">
+      <static>true</static>
+      <pose>2.59840 15.80680 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.700 0.350 1.000</ambient>
+            <diffuse>0.200 0.700 0.350 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_087">
+      <static>true</static>
+      <pose>6.72810 15.97770 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.450 0.900 1.000</ambient>
+            <diffuse>0.200 0.450 0.900 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_088">
+      <static>true</static>
+      <pose>11.49600 15.50230 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.950 0.750 0.150 1.000</ambient>
+            <diffuse>0.950 0.750 0.150 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_089">
+      <static>true</static>
+      <pose>15.42750 15.69480 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.700 0.350 0.850 1.000</ambient>
+            <diffuse>0.700 0.350 0.850 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_090">
+      <static>true</static>
+      <pose>20.18890 15.72360 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.800 0.800 1.000</ambient>
+            <diffuse>0.200 0.800 0.800 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_091">
+      <static>true</static>
+      <pose>-20.06670 20.38870 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.900 0.250 0.250 1.000</ambient>
+            <diffuse>0.900 0.250 0.250 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_092">
+      <static>true</static>
+      <pose>-15.36270 19.92870 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.700 0.350 1.000</ambient>
+            <diffuse>0.200 0.700 0.350 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_093">
+      <static>true</static>
+      <pose>-11.32790 20.12140 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.450 0.900 1.000</ambient>
+            <diffuse>0.200 0.450 0.900 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_094">
+      <static>true</static>
+      <pose>-6.46070 20.04890 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.950 0.750 0.150 1.000</ambient>
+            <diffuse>0.950 0.750 0.150 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_095">
+      <static>true</static>
+      <pose>-2.49780 20.20890 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.700 0.350 0.850 1.000</ambient>
+            <diffuse>0.700 0.350 0.850 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_096">
+      <static>true</static>
+      <pose>2.18750 20.07280 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.800 0.800 1.000</ambient>
+            <diffuse>0.200 0.800 0.800 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_097">
+      <static>true</static>
+      <pose>6.54980 20.58860 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.900 0.250 0.250 1.000</ambient>
+            <diffuse>0.900 0.250 0.250 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_098">
+      <static>true</static>
+      <pose>11.20450 20.53910 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.700 0.350 1.000</ambient>
+            <diffuse>0.200 0.700 0.350 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_099">
+      <static>true</static>
+      <pose>15.79030 19.89050 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.200 0.450 0.900 1.000</ambient>
+            <diffuse>0.200 0.450 0.900 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_100">
+      <static>true</static>
+      <pose>20.64940 20.51880 0.50000 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2500</radius>
+              <length>1.0000</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.950 0.750 0.150 1.000</ambient>
+            <diffuse>0.950 0.750 0.150 1.000</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

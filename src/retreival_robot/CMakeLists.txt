@@ -36,6 +36,9 @@ install(
     # EKF landmark localization
     navigation/landmark_localizer.py
 
+    # Localization failure detection supervisor
+    navigation/localization_supervisor.py
+
     # A* motion planner
     navigation/motion_planner.py
 
@@ -73,7 +76,6 @@ install(
 
     # Odometry source files
     odometry
-    
 
     # Navigation source files
     navigation

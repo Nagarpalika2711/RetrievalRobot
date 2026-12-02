@@ -31,7 +31,7 @@
     <child link="chassis_link"/>
 
     <origin xyz="0 0 0"
-            rpy="1.570796 0 0"/>
+            rpy="1.570796 0 3.141592653589793"/>
   </joint>
 
 
@@ -113,7 +113,6 @@
   </link>
 
   <joint name="left_wheel_joint" type="continuous">
-
     <parent link="chassis_link"/>
     <child link="left_wheel_link"/>
 
@@ -121,7 +120,6 @@
             rpy="0 0 0"/>
 
     <axis xyz="0 0 1"/>
-
   </joint>
 
 
@@ -164,7 +162,6 @@
   </link>
 
   <joint name="right_wheel_joint" type="continuous">
-
     <parent link="chassis_link"/>
     <child link="right_wheel_link"/>
 
@@ -172,7 +169,6 @@
             rpy="0 0 0"/>
 
     <axis xyz="0 0 1"/>
-
   </joint>
 
 
@@ -215,13 +211,11 @@
   </link>
 
   <joint name="caster_1_joint" type="fixed">
-
     <parent link="chassis_link"/>
     <child link="caster_1_link"/>
 
     <origin xyz="-0.11496 0 0.27908"
             rpy="0 0 0"/>
-
   </joint>
 
 
@@ -264,13 +258,11 @@
   </link>
 
   <joint name="caster_2_joint" type="fixed">
-
     <parent link="chassis_link"/>
     <child link="caster_2_link"/>
 
     <origin xyz="-0.11496 0 -0.27908"
             rpy="0 0 0"/>
-
   </joint>
 
 
@@ -313,13 +305,11 @@
   </link>
 
   <joint name="caster_3_joint" type="fixed">
-
     <parent link="chassis_link"/>
     <child link="caster_3_link"/>
 
     <origin xyz="0.41496 0 0.27908"
             rpy="0 0 0"/>
-
   </joint>
 
 
@@ -362,13 +352,11 @@
   </link>
 
   <joint name="caster_4_joint" type="fixed">
-
     <parent link="chassis_link"/>
     <child link="caster_4_link"/>
 
     <origin xyz="0.41496 0 -0.27908"
             rpy="0 0 0"/>
-
   </joint>
 
 
@@ -414,11 +402,9 @@
   </link>
 
   <joint name="gripper_right_front_joint" type="revolute">
-
     <parent link="chassis_link"/>
     <child link="gripper_right_front_link"/>
 
-    <!-- Right front joint lowered by 5 cm in chassis Y -->
     <origin xyz="0.350 0.07973 -0.180"
             rpy="0 0 0"/>
 
@@ -430,7 +416,6 @@
       upper="0.540"
       effort="10.0"
       velocity="1.0"/>
-
   </joint>
 
 
@@ -473,7 +458,6 @@
   </link>
 
   <joint name="gripper_left_front_joint" type="revolute">
-
     <parent link="chassis_link"/>
     <child link="gripper_left_front_link"/>
 
@@ -488,7 +472,6 @@
       upper="0.0"
       effort="10.0"
       velocity="1.0"/>
-
   </joint>
 
 
@@ -534,11 +517,9 @@
   </link>
 
   <joint name="gripper_right_back_joint" type="revolute">
-
     <parent link="chassis_link"/>
     <child link="gripper_right_back_link"/>
 
-    <!-- Right back joint lowered by 5 cm in chassis Y -->
     <origin xyz="0.310 0.07973 -0.180"
             rpy="0 0 0"/>
 
@@ -550,7 +531,6 @@
       upper="0.0"
       effort="10.0"
       velocity="1.0"/>
-
   </joint>
 
 
@@ -593,7 +573,6 @@
   </link>
 
   <joint name="gripper_left_back_joint" type="revolute">
-
     <parent link="chassis_link"/>
     <child link="gripper_left_back_link"/>
 
@@ -608,80 +587,314 @@
       upper="0.540"
       effort="10.0"
       velocity="1.0"/>
-
   </joint>
 
 
+  <!-- ====================================================== -->
+  <!--                     RGB-D CAMERA                       -->
+  <!-- ====================================================== -->
 
+  <link name="camera_link">
 
+    <visual>
+      <geometry>
+        <box size="0.04 0.06 0.04"/>
+      </geometry>
+      <material name="camera_black">
+        <color rgba="0.1 0.1 0.1 1.0"/>
+      </material>
+    </visual>
 
+    <collision>
+      <geometry>
+        <box size="0.04 0.06 0.04"/>
+      </geometry>
+    </collision>
 
-<!-- RGB-D CAMERA LINK -->
-<link name="camera_link">
-  <visual>
-    <geometry>
-      <box size="0.04 0.06 0.04"/>
-    </geometry>
-    <material name="camera_black">
-      <color rgba="0.1 0.1 0.1 1.0"/>
-    </material>
-  </visual>
+    <inertial>
+      <mass value="0.05"/>
+      <inertia
+        ixx="0.0000217"
+        ixy="0"
+        ixz="0"
+        iyy="0.0000133"
+        iyz="0"
+        izz="0.0000217"/>
+    </inertial>
 
-  <collision>
-    <geometry>
-      <box size="0.04 0.06 0.04"/>
-    </geometry>
-  </collision>
+  </link>
 
-  <inertial>
-    <mass value="0.05"/>
-    <inertia ixx="0.0000217" ixy="0" ixz="0"
-             iyy="0.0000133" iyz="0"
-             izz="0.0000217"/>
-  </inertial>
-</link>
+  <joint name="chassis_to_camera_joint" type="fixed">
+    <parent link="chassis_link"/>
+    <child link="camera_link"/>
 
-<!-- FIX CAMERA TO CHASSIS -->
-<joint name="chassis_to_camera_joint" type="fixed">
-  <parent link="chassis_link"/>
-  <child link="camera_link"/>
+    <origin xyz="-0.190 0.275 0.000"
+            rpy="0 3.141592653589793 0"/>
+  </joint>
 
-  <!-- Position in meters, relative to chassis_link -->
-  <origin xyz="-0.190 0.275 0.000" rpy="0 3.141592653589793 0"/>
-</joint>
+  <gazebo reference="camera_link">
+    <sensor name="rgbd_camera" type="rgbd_camera">
 
-<!-- GAZEBO SIM RGB-D CAMERA -->
-<gazebo reference="camera_link">
-  <sensor name="rgbd_camera" type="rgbd_camera">
-    <always_on>true</always_on>
-    <update_rate>30</update_rate>
-    <visualize>true</visualize>
+      <always_on>true</always_on>
+      <update_rate>30</update_rate>
+      <visualize>true</visualize>
 
-    <topic>camera</topic>
+      <topic>camera</topic>
 
-    <camera>
-      <horizontal_fov>1.047</horizontal_fov>
+      <camera>
+        <horizontal_fov>1.047</horizontal_fov>
 
-      <image>
-        <width>640</width>
-        <height>480</height>
-        <format>R8G8B8</format>
-      </image>
+        <image>
+          <width>640</width>
+          <height>480</height>
+          <format>R8G8B8</format>
+        </image>
 
-      <clip>
-        <near>0.1</near>
-        <far>10.0</far>
-      </clip>
-
-      <depth_camera>
         <clip>
           <near>0.1</near>
           <far>10.0</far>
         </clip>
-      </depth_camera>
-    </camera>
-  </sensor>
-</gazebo>
+
+        <depth_camera>
+          <clip>
+            <near>0.1</near>
+            <far>10.0</far>
+          </clip>
+        </depth_camera>
+
+      </camera>
+
+    </sensor>
+  </gazebo>
+
+
+  <!-- ====================================================== -->
+  <!--            REAR RGB-D CAMERA (SECOND SENSOR)            -->
+  <!-- ====================================================== -->
+  <!-- Mirrored about the wheel axle (chassis x = 0.150 m).
+       Original front camera is at chassis x = -0.190 m.
+       Rear camera is at chassis x = +0.490 m.
+       Chassis +X corresponds to base_link -X, so rpy=0 faces rear.
+       This camera has its own Gazebo transport topic; a separate
+       ros_gz_bridge mapping is required to expose it in ROS 2. -->
+
+  <link name="camera_rear_link">
+    <visual>
+      <geometry><box size="0.04 0.06 0.04"/></geometry>
+      <material name="camera_rear_black">
+        <color rgba="0.1 0.1 0.1 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry><box size="0.04 0.06 0.04"/></geometry>
+    </collision>
+    <inertial>
+      <mass value="0.05"/>
+      <inertia ixx="0.0000217" ixy="0" ixz="0"
+               iyy="0.0000133" iyz="0" izz="0.0000217"/>
+    </inertial>
+  </link>
+
+  <joint name="chassis_to_camera_rear_joint" type="fixed">
+    <parent link="chassis_link"/>
+    <child link="camera_rear_link"/>
+    <origin xyz="0.490 0.275 0.000" rpy="0 0 0"/>
+  </joint>
+
+  <gazebo reference="camera_rear_link">
+    <sensor name="rgbd_camera_rear" type="rgbd_camera">
+      <always_on>true</always_on>
+      <update_rate>15</update_rate>
+      <visualize>false</visualize>
+      <topic>camera_rear</topic>
+      <camera>
+        <horizontal_fov>1.047</horizontal_fov>
+        <image>
+          <width>640</width>
+          <height>480</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip><near>0.1</near><far>10.0</far></clip>
+        <depth_camera>
+          <clip><near>0.1</near><far>10.0</far></clip>
+        </depth_camera>
+      </camera>
+    </sensor>
+  </gazebo>
+
+
+  <!-- ====================================================== -->
+  <!--             BALL CAPTURE CUT-OFF SENSORS              -->
+  <!-- ====================================================== -->
+
+  <!--
+    EMITTER:
+      Position = (0.330, 0.14857, -0.150) m
+
+    RECEIVER:
+      Position = (0.330, 0.14857, +0.150) m
+
+    Both locations are relative to chassis_link.
+
+    Separation: 0.30 m
+
+    The following sensors use inward-facing Gazebo
+    GPU lidar rays to simulate a cut-off gate.
+  -->
+
+
+  <!-- ====================================================== -->
+  <!--                    EMITTER LINK                        -->
+  <!-- ====================================================== -->
+
+  <link name="capture_emitter_link">
+
+    <visual>
+      <geometry>
+        <box size="0.015 0.015 0.015"/>
+      </geometry>
+
+      <material name="emitter_red">
+        <color rgba="1.0 0.0 0.0 1.0"/>
+      </material>
+    </visual>
+
+    <inertial>
+      <mass value="0.001"/>
+      <inertia
+        ixx="0.000001"
+        ixy="0"
+        ixz="0"
+        iyy="0.000001"
+        iyz="0"
+        izz="0.000001"/>
+    </inertial>
+
+  </link>
+
+  <joint name="capture_emitter_joint" type="fixed">
+    <parent link="chassis_link"/>
+    <child link="capture_emitter_link"/>
+
+    <!-- Sensor local +X points toward receiver, chassis +Z -->
+    <origin xyz="0.330 0.14857 -0.150"
+            rpy="0 -1.57079632679 0"/>
+  </joint>
+
+
+  <!-- ====================================================== -->
+  <!--                   RECEIVER LINK                        -->
+  <!-- ====================================================== -->
+
+  <link name="capture_receiver_link">
+
+    <visual>
+      <geometry>
+        <box size="0.015 0.015 0.015"/>
+      </geometry>
+
+      <material name="receiver_green">
+        <color rgba="0.0 1.0 0.0 1.0"/>
+      </material>
+    </visual>
+
+    <inertial>
+      <mass value="0.001"/>
+      <inertia
+        ixx="0.000001"
+        ixy="0"
+        ixz="0"
+        iyy="0.000001"
+        iyz="0"
+        izz="0.000001"/>
+    </inertial>
+
+  </link>
+
+  <joint name="capture_receiver_joint" type="fixed">
+    <parent link="chassis_link"/>
+    <child link="capture_receiver_link"/>
+
+    <!-- Sensor local +X points toward emitter, chassis -Z -->
+    <origin xyz="0.330 0.14857 0.150"
+            rpy="0 1.57079632679 0"/>
+  </joint>
+
+
+  <!-- ====================================================== -->
+  <!--                GAZEBO EMITTER SENSOR                   -->
+  <!-- ====================================================== -->
+
+  <gazebo reference="capture_emitter_link">
+
+    <sensor name="capture_emitter_sensor" type="gpu_lidar">
+
+      <always_on>true</always_on>
+      <update_rate>30</update_rate>
+      <visualize>false</visualize>
+
+      <topic>/capture/cutoff_1/scan</topic>
+
+      <lidar>
+
+        <scan>
+          <horizontal>
+            <samples>1</samples>
+            <resolution>1</resolution>
+            <min_angle>0.0</min_angle>
+            <max_angle>0.0</max_angle>
+          </horizontal>
+        </scan>
+
+        <range>
+          <min>0.005</min>
+          <max>0.30</max>
+          <resolution>0.001</resolution>
+        </range>
+
+      </lidar>
+
+    </sensor>
+
+  </gazebo>
+
+
+  <!-- ====================================================== -->
+  <!--                GAZEBO RECEIVER SENSOR                  -->
+  <!-- ====================================================== -->
+
+  <gazebo reference="capture_receiver_link">
+
+    <sensor name="capture_receiver_sensor" type="gpu_lidar">
+
+      <always_on>true</always_on>
+      <update_rate>30</update_rate>
+      <visualize>false</visualize>
+
+      <topic>/capture/cutoff_2/scan</topic>
+
+      <lidar>
+
+        <scan>
+          <horizontal>
+            <samples>1</samples>
+            <resolution>1</resolution>
+            <min_angle>0.0</min_angle>
+            <max_angle>0.0</max_angle>
+          </horizontal>
+        </scan>
+
+        <range>
+          <min>0.005</min>
+          <max>0.30</max>
+          <resolution>0.001</resolution>
+        </range>
+
+      </lidar>
+
+    </sensor>
+
+  </gazebo>
 
 
   <!-- ====================================================== -->
@@ -737,6 +950,46 @@
     </joint>
 
   </ros2_control>
+
+
+<!-- ========================================= -->
+<!-- MAGNETOMETER FOR FAULT SUPERVISION        -->
+<!-- ========================================= -->
+
+<gazebo reference="base_link">
+  <sensor name="magnetometer_sensor"
+          type="magnetometer">
+
+    <always_on>true</always_on>
+    <update_rate>50</update_rate>
+    <topic>/magnetometer</topic>
+
+    <magnetometer>
+      <x>
+        <noise type="gaussian">
+          <mean>0.0</mean>
+          <stddev>1e-7</stddev>
+        </noise>
+      </x>
+
+      <y>
+        <noise type="gaussian">
+          <mean>0.0</mean>
+          <stddev>1e-7</stddev>
+        </noise>
+      </y>
+
+      <z>
+        <noise type="gaussian">
+          <mean>0.0</mean>
+          <stddev>1e-7</stddev>
+        </noise>
+      </z>
+    </magnetometer>
+
+  </sensor>
+</gazebo>
+
 
 
   <!-- ====================================================== -->

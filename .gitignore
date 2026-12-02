@@ -17,3 +17,22 @@ frames_*.pdf
 # Temporary files
 *.swp
 *~
+
+# Temporary backups
+*.bak
+*.before_heading_sensors
+
+# Generated logs
+sensor_logs/
+
+# Compressed archives
+*.zip
+
+# ROS 2 build outputs
+build/
+install/
+log/
+
+# Python cache
+__pycache__/
+*.pyc
