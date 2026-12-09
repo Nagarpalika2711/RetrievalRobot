@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Known-map cylinder EKF localization with delayed-detection motion compensation.
 
-The front and rear detectors publish cylinder MarkerArray positions in base_link at
-sensor acquisition time. This node maintains a timestamped odometry history and
+The front and rear detectors publish cylinder MarkerArray positions expressed in
+base_link at sensor acquisition time. This node maintains a timestamped odometry history and
 moves those observations into the latest odometry base_link frame before EKF
-association/correction. Measured marker RGB is used with geometric gating.
+association/correction. Landmark IDs and marker colors are not used for matching.
 
 Requires an approximately correct initial map pose; not global localization.
 """
@@ -20,7 +20,6 @@ from geometry_msgs.msg import TransformStamped, PoseWithCovarianceStamped
 from nav_msgs.msg import Odometry
 from sensor_msgs.msg import Imu, MagneticField
 from visualization_msgs.msg import Marker, MarkerArray
-from std_msgs.msg import Bool, Float64, Int32
 from tf2_ros import TransformBroadcaster
 
 
@@ -46,36 +45,19 @@ class LandmarkLocalizer(Node):
     def __init__(self):
         super().__init__('landmark_localizer')
         defaults = {
-            'color_gate': 0.20, 'color_weight': 0.5, 'landmarks_json': '',
-            'front_detections_topic': '/viz/detections',
-            'rear_detections_topic': '/viz/detections_rear',
-            'cross_camera_dedup_s': 0.10, 'initial_x': 0.0, 'initial_y': 0.0,
+            'landmarks_json': '', 'initial_x': 0.0, 'initial_y': 0.0,
             'initial_yaw': 0.0, 'initial_std_xy': 0.25,
             'initial_std_yaw': 0.25, 'measurement_std_m': 0.12,
             'process_std_xy_per_m': 0.08, 'process_std_yaw_per_rad': 0.10,
             'association_gate_m': 0.75, 'mahalanobis_gate': 9.21,
-            'max_measurement_age_s': 0.5,
-            'odom_history_s': 3.0,
+            'max_measurement_age_s': 0.0,  # 0 disables arrival-age rejection; motion history still required
+            'odom_history_s': 60.0,
             'diagnostic_logs': True,
-            'use_gyro_heading': True, 'use_magnetometer_heading': False,
-            'gyro_max_age_s': 0.25, 'gyro_history_s': 3.0,
+            'use_gyro_heading': True, 'use_magnetometer_heading': True,
+            'gyro_max_age_s': 0.25, 'gyro_history_s': 60.0,
             'gyro_rate_std_rad_s': 0.03,
             'compass_heading_std_rad': 0.06,
-            'compass_max_age_s': 0.25, 'compass_gate_rad': 1.0,
-            # Independent geometric position estimate (not fused back into the EKF).
-            'geometric_min_landmarks': 3,
-            'geometric_match_gate_m': 0.35,
-            'geometric_max_rms_m': 0.20,
-            'geometric_ambiguity_margin_m': 0.08,
-            'geometric_separation_m': 0.75,
-            'geometric_observation_window_s': 0.30,
-            'geometric_max_pose_age_s': 0.50,
-            'geometric_max_magnetometer_age_s': 0.30,
-            'geometric_min_landmark_spread_m': 0.80,
-            'reset_max_age_s': 0.50,
-            'reset_max_geometric_difference_m': 0.15,
-            'reset_max_heading_difference_rad': 0.12,
-            'reset_max_position_std_m': 0.45,
+            'compass_max_age_s': 0.5, 'compass_gate_rad': 1.0,
         }
         for key, value in defaults.items():
             self.declare_parameter(key, value)
@@ -101,32 +83,10 @@ class LandmarkLocalizer(Node):
         self.gyro_fallbacks = 0
         self.compass_updates = 0
         self.compass_rejections = 0
-        self.last_landmark_fusion = {}  # landmark index -> (timestamp, camera)
-        self.raw_observations = {'front': [], 'rear': []}
-        self.last_geometric_stamp = None
-        self.last_geometric_log = None
-        self.mag_reference = None  # (stamp, yaw), independent of EKF correction
 
         self.broadcaster = TransformBroadcaster(self)
         self.pose_pub = self.create_publisher(
             PoseWithCovarianceStamped, '/localization/pose', 10)
-        self.landmark_pose_pub = self.create_publisher(
-            PoseWithCovarianceStamped, '/localization/landmark_pose', 10)
-        self.landmark_valid_pub = self.create_publisher(
-            Bool, '/localization/landmark_pose_valid', 10)
-        self.landmark_residual_pub = self.create_publisher(
-            Float64, '/localization/landmark_pose_rms', 10)
-        self.landmark_matches_pub = self.create_publisher(
-            Int32, '/localization/landmark_pose_matches', 10)
-        self.geometric_last_valid_time = None
-        self.last_valid_geometric_pose = None
-        self.recent_geometric_poses = deque(maxlen=12)
-        self.last_reset_request_stamp = None
-        self.reset_ack_pub = self.create_publisher(
-            PoseWithCovarianceStamped, '/localization/reset_pose_applied', 10)
-        self.reset_request_sub = self.create_subscription(
-            PoseWithCovarianceStamped, '/localization/reset_pose_request',
-            self.on_reset_request, 10)
         self.odom_sub = self.create_subscription(
             Odometry, '/odom', self.on_odom, 30)
         self.imu_sub = self.create_subscription(
@@ -134,16 +94,13 @@ class LandmarkLocalizer(Node):
         self.mag_sub = self.create_subscription(
             MagneticField, '/magnetometer', self.on_magnetometer, 30)
         self.mark_sub = self.create_subscription(
-            MarkerArray, str(param('front_detections_topic')),
-            lambda msg: self.on_detections(msg, 'front'), 10)
+            MarkerArray, '/viz/detections', self.on_detections, 10)
         self.rear_mark_sub = self.create_subscription(
-            MarkerArray, str(param('rear_detections_topic')),
-            lambda msg: self.on_detections(msg, 'rear'), 10)
+            MarkerArray, '/viz/detections_rear', self.on_detections, 10)
         self.timer = self.create_timer(0.05, self.publish_estimate)
-        self.validity_timer = self.create_timer(0.1, self.publish_geometric_validity)
         self.get_logger().info(
             'EKF localizer started: odom translation, IMU gyro yaw prediction, '
-            'magnetometer yaw correction, dual-camera delayed-cylinder compensation.')
+            'magnetometer yaw correction ON, dual-camera delayed-cylinder compensation; no age-only drop.')
 
     def on_imu(self, msg):
         """Buffer timestamped gyro Z; don't integrate in the callback (prevents double counting)."""
@@ -205,22 +162,11 @@ class LandmarkLocalizer(Node):
         Thus yaw = atan2(-By, Bx). This is simulation-specific, not an
         Earth-referenced compass calibration.
         """
-        t = msg_time(msg.header.stamp)
-        bx, by, bz = (float(msg.magnetic_field.x),
-                      float(msg.magnetic_field.y), float(msg.magnetic_field.z))
-        if t <= 0 or not all(math.isfinite(v) for v in (bx, by, bz)):
-            return
-        if math.hypot(bx, by) < 1e-7:
-            return
-        heading = wrap(math.atan2(-by, bx))
-        # Always retain an independent magnetic heading for geometric localization,
-        # even when magnetometer EKF fusion has been disabled in launch parameters.
-        if self.mag_reference is None or t > self.mag_reference[0]:
-            self.mag_reference = (t, heading)
         if not bool(self.get_parameter('use_magnetometer_heading').value):
             return
         if self.last_odom is None:
             return
+        t = msg_time(msg.header.stamp)
         odom_t = self.last_odom[0]
         if t <= 0 or (self.last_mag_stamp is not None and t <= self.last_mag_stamp):
             return
@@ -274,14 +220,7 @@ class LandmarkLocalizer(Node):
                 self.get_logger().warn(
                     'Simulation clock moved backwards: resetting odometry history/baseline')
             self.odom_history.clear()
-            self.raw_observations = {'front': [], 'rear': []}
-            self.mag_reference = None
-            self.geometric_last_valid_time = None
-            self.last_valid_geometric_pose = None
-            self.recent_geometric_poses.clear()
             self.last_mag_stamp = None
-            self.last_landmark_fusion.clear()
-            self.gyro_history.clear()
             self.odom_history.append((t, cur.copy()))
             self.last_odom = (t, cur.copy())
             self.current_odom = cur.copy()
@@ -353,7 +292,7 @@ class LandmarkLocalizer(Node):
                 return np.array([xy[0], xy[1], th], dtype=float)
         return None
 
-    def on_detections(self, msg, camera='front'):
+    def on_detections(self, msg):
         if self.current_odom is None or self.last_odom is None:
             return
 
@@ -367,22 +306,39 @@ class LandmarkLocalizer(Node):
         odom_t = self.last_odom[0]
         max_age = float(self.get_parameter('max_measurement_age_s').value)
         observations = []
-        raw_sensor_pts = []
-        sensor_times = []
-        colors = []
         delays = []
         skipped = 0
+        missing_history = 0
+        future_stamp = 0
+        invalid_stamp = 0
+        stale_age = 0
 
         # Bring each historical base_link observation forward into the latest
         # base_link using odometry. This corrects detection/odom timing mismatch.
         for mark in valid_marks:
             sensor_t = msg_time(mark.header.stamp)
-            if sensor_t <= 0 or sensor_t > now + 0.1 or now - sensor_t > max_age:
+            if sensor_t <= 0 or not math.isfinite(sensor_t):
                 skipped += 1
+                invalid_stamp += 1
                 continue
+            if sensor_t > now + 0.1:
+                skipped += 1
+                future_stamp += 1
+                continue
+            # A zero maximum age explicitly disables arrival-age rejection.
+            # Historical odometry is still needed to move the observed point
+            # into the current base_link. Never treat an old point as current.
+            if max_age > 0.0 and now - sensor_t > max_age:
+                skipped += 1
+                stale_age += 1
+                continue
+            # Handle small bridge/scheduling skew when odometry trails camera.
+            if odom_t < sensor_t <= odom_t + 0.15:
+                sensor_t = odom_t
             old_odom = self.odom_at(sensor_t)
             if old_odom is None:
                 skipped += 1
+                missing_history += 1
                 continue
             obs_old = np.array([mark.pose.position.x,
                                 mark.pose.position.y], dtype=float)
@@ -390,33 +346,25 @@ class LandmarkLocalizer(Node):
             obs_now = rotation(-self.current_odom[2]) @ (
                 point_odom - self.current_odom[:2])
             observations.append(obs_now)
-            raw_sensor_pts.append(obs_old)
-            sensor_times.append(sensor_t)
-            colors.append(np.array([mark.color.r, mark.color.g, mark.color.b]))
             delays.append(odom_t - sensor_t)
 
         if bool(self.get_parameter('diagnostic_logs').value):
             if delays:
                 self.get_logger().info(
-                    f'{camera} detection->odom delay: {max(delays):.3f} s | '
-                    f'compensated: {len(observations)} | skipped: {skipped}',
+                    f'Detection->odom delay: {max(delays):.3f} s | '
+                    f'compensated: {len(observations)} | skipped: {skipped} '
+                    f'(history={missing_history}, future={future_stamp}, '
+                    f'invalid={invalid_stamp}, age={stale_age})',
                     throttle_duration_sec=2.0)
             elif skipped:
                 self.get_logger().warn(
-                    f'Skipped {skipped} {camera} cylinder detections: timestamps outside '
-                    'available odometry history or measurement age limit',
+                    f'Skipped {skipped} cylinders: history_missing={missing_history}, '
+                    f'future_stamp={future_stamp}, invalid_stamp={invalid_stamp}, '
+                    f'age_limit={stale_age}; odom history must cover acquisition time',
                     throttle_duration_sec=2.0)
 
         if not observations:
             return
-
-        # Capture uncompromised cylinder observations BEFORE EKF corrections.
-        # The geometric solver does not use self.X or the EKF data-association gate.
-        self.raw_observations[camera] = [
-            (sensor_times[i], raw_sensor_pts[i].copy(), colors[i].copy())
-            for i in range(len(observations))
-        ]
-        self.calculate_geometric_pose()
 
         Rnoise = np.eye(2) * float(
             self.get_parameter('measurement_std_m').value)**2
@@ -431,16 +379,8 @@ class LandmarkLocalizer(Node):
                 expected = rotation(-self.X[2]) @ delta
                 residual = obs - expected
                 dist = float(np.linalg.norm(residual))
-                rgb = np.asarray(lm['color_rgb'], dtype=float)
-                measured = colors[i]
-                # Chromaticity reduces sensitivity to uniform brightness changes.
-                if measured.sum() < 1e-6 or rgb.sum() < 1e-6:
-                    continue
-                dc = float(np.linalg.norm(measured / measured.sum() - rgb / rgb.sum()))
-                cg = float(self.get_parameter('color_gate').value)
-                if dist <= gate and dc <= cg:
-                    cost = (dist / gate)**2 + float(self.get_parameter('color_weight').value) * (dc / cg)**2
-                    candidates.append((cost, i, j))
+                if dist <= gate:
+                    candidates.append((dist, i, j))
         candidates.sort()
 
         used_obs, used_land = set(), set()
@@ -453,14 +393,7 @@ class LandmarkLocalizer(Node):
             matches.append((i, j))
 
         matched = 0
-        dedup_s = max(0.0, float(self.get_parameter('cross_camera_dedup_s').value))
         for i, j in matches:
-            # Two cameras can see the same landmark at nearly the same time.
-            # Avoid double-counting a correlated measurement as independent.
-            previous = self.last_landmark_fusion.get(j)
-            if (previous is not None and previous[1] != camera and
-                    abs(sensor_times[i] - previous[0]) <= dedup_s):
-                continue
             landmark = self.landmarks[j]
             dx, dy = landmark['x'] - self.X[0], landmark['y'] - self.X[1]
             c, s = math.cos(self.X[2]), math.sin(self.X[2])
@@ -481,242 +414,11 @@ class LandmarkLocalizer(Node):
             I_KH = np.eye(3) - K @ H
             self.P = I_KH @ self.P @ I_KH.T + K @ Rnoise @ K.T
             matched += 1
-            self.last_landmark_fusion[j] = (sensor_times[i], camera)
 
         if matched:
             self.get_logger().info(
-                f'EKF corrected using {matched} {camera} cylinders',
+                f'EKF corrected using {matched} cylinders',
                 throttle_duration_sec=3.0)
-
-
-    def publish_geometric_validity(self):
-        """Valid only while a *recent* accepted geometric fix is available.
-
-        Pose topic is not repeated while measurements are absent: consumers must
-        check the timestamp and this validity topic, not use a stale fix.
-        """
-        now = self.get_clock().now().nanoseconds * 1e-9
-        age_limit = float(self.get_parameter('geometric_max_pose_age_s').value)
-        ok = (self.geometric_last_valid_time is not None and
-              0 <= now - self.geometric_last_valid_time <= age_limit)
-        self.landmark_valid_pub.publish(Bool(data=bool(ok)))
-
-    @staticmethod
-    def normalized_color(v):
-        v = np.maximum(np.asarray(v, dtype=float), 0.)
-        total = float(v.sum())
-        return v / total if total > 1e-6 else None
-
-    def magnetic_heading_at_current_odom(self):
-        """Magnetic heading of current base_link, compensated from mag timestamp."""
-        if self.mag_reference is None or self.last_odom is None:
-            return None
-        t, heading = self.mag_reference
-        age = self.last_odom[0] - t
-        if abs(age) > float(self.get_parameter('geometric_max_magnetometer_age_s').value):
-            return None
-        old = self.odom_at(t)
-        if old is None:
-            # Current yaw cannot be inferred accurately without odom history.
-            if abs(age) > 0.03:
-                return None
-            return heading
-        return wrap(heading + wrap(self.current_odom[2] - old[2]))
-
-    def calculate_geometric_pose(self):
-        """Independent global translation voting with known magnetic yaw.
-
-        Every (observed cylinder, same-color mapped cylinder) pair votes for a
-        possible robot position. Score these hypotheses using other observed
-        cylinders and require a unique, multi-landmark consensus. No EKF pose
-        or EKF association is used to produce the geometric estimate.
-        """
-        if self.current_odom is None or self.last_odom is None:
-            return
-        theta = self.magnetic_heading_at_current_odom()
-        if theta is None:
-            return
-        now_t = self.last_odom[0]
-        window = float(self.get_parameter('geometric_observation_window_s').value)
-        color_gate = float(self.get_parameter('color_gate').value)
-        gate = float(self.get_parameter('geometric_match_gate_m').value)
-        min_count = int(self.get_parameter('geometric_min_landmarks').value)
-        max_rms = float(self.get_parameter('geometric_max_rms_m').value)
-        Rtheta = rotation(theta)
-        obs = []
-        for camera in ('front', 'rear'):
-            for stamp, point, color in self.raw_observations[camera]:
-                if abs(now_t - stamp) > window:
-                    continue
-                chroma = self.normalized_color(color)
-                if chroma is None:
-                    continue
-                old_odom = self.odom_at(stamp)
-                if old_odom is None:
-                    continue
-                point_odom = old_odom[:2] + rotation(old_odom[2]) @ point
-                point_now = rotation(-self.current_odom[2]) @ (
-                    point_odom - self.current_odom[:2])
-                obs.append((point_now, chroma, camera))
-        if len(obs) < min_count:
-            return
-
-        mapped_xy = np.asarray([[lm['x'], lm['y']] for lm in self.landmarks], dtype=float)
-        mapped_colors = [self.normalized_color(lm['color_rgb']) for lm in self.landmarks]
-        rotated = [Rtheta @ item[0] for item in obs]
-        allowed = [[j for j, c in enumerate(mapped_colors)
-                    if c is not None and np.linalg.norm(color - c) <= color_gate]
-                   for _, color, _ in obs]
-
-        def consensus(position):
-            pairs = []
-            for i, transformed in enumerate(rotated):
-                expected_landmark = position + transformed
-                for j in allowed[i]:
-                    error = float(np.linalg.norm(mapped_xy[j] - expected_landmark))
-                    if error <= gate:
-                        pairs.append((error, i, j))
-            pairs.sort()
-            chosen, taken_obs, taken_map = [], set(), set()
-            for error, i, j in pairs:
-                if i not in taken_obs and j not in taken_map:
-                    taken_obs.add(i)
-                    taken_map.add(j)
-                    chosen.append((i, j))
-            if len(chosen) < min_count:
-                return None
-            # Re-estimate translation from matched pairs without EKF state.
-            xy = np.mean([mapped_xy[j] - rotated[i] for i, j in chosen], axis=0)
-            residuals = [float(np.linalg.norm(mapped_xy[j] - xy - rotated[i]))
-                         for i, j in chosen]
-            rms = math.sqrt(sum(d*d for d in residuals) / len(residuals))
-            return xy, chosen, rms
-
-        hypotheses = []
-        for i, trans in enumerate(rotated):
-            for j in allowed[i]:
-                hypothesis = mapped_xy[j] - trans
-                result = consensus(hypothesis)
-                if result is not None:
-                    xy, matches, rms = result
-                    hypotheses.append((len(matches), rms, xy, matches))
-        if not hypotheses:
-            return
-        hypotheses.sort(key=lambda h: (-h[0], h[1]))
-        count, rms, xy, matches = hypotheses[0]
-        if rms > max_rms:
-            return
-
-        # Require landmark observations to be spatially informative.
-        spread = max(float(np.linalg.norm(rotated[i] - rotated[j]))
-                     for i, _ in matches for j, _ in matches)
-        if spread < float(self.get_parameter('geometric_min_landmark_spread_m').value):
-            return
-
-        # Equal-strength spatially distinct solutions indicate aliasing.
-        # Do not choose one arbitrarily in a repetitive landmark field.
-        margin = float(self.get_parameter('geometric_ambiguity_margin_m').value)
-        separation = float(self.get_parameter('geometric_separation_m').value)
-        for count2, rms2, xy2, _ in hypotheses[1:]:
-            if count2 < count:
-                break
-            if np.linalg.norm(xy2 - xy) > separation and rms2 <= rms + margin:
-                self.get_logger().warn('Geometric localization ambiguous; no pose published',
-                                       throttle_duration_sec=3.0)
-                return
-
-        now = self.get_clock().now()
-        pose = PoseWithCovarianceStamped()
-        pose.header.frame_id = 'map'
-        pose.header.stamp = now.to_msg()
-        pose.pose.pose.position.x = float(xy[0])
-        pose.pose.pose.position.y = float(xy[1])
-        pose.pose.pose.orientation.z = math.sin(theta / 2)
-        pose.pose.pose.orientation.w = math.cos(theta / 2)
-        # Conservative estimate: center measurement noise + magnetic yaw error.
-        dist = max(np.linalg.norm(rotated[i]) for i, _ in matches)
-        mag_std = float(self.get_parameter('compass_heading_std_rad').value)
-        meas_std = float(self.get_parameter('measurement_std_m').value)
-        sigma_xy = max(0.05, rms, meas_std/math.sqrt(count), dist*mag_std)
-        pose.pose.covariance[0] = sigma_xy**2
-        pose.pose.covariance[7] = sigma_xy**2
-        pose.pose.covariance[35] = mag_std**2
-        for k in (2, 3, 4):
-            pose.pose.covariance[k*6+k] = 1000.0
-        self.last_valid_geometric_pose = pose
-        self.recent_geometric_poses.append(pose)
-        self.landmark_pose_pub.publish(pose)
-        self.landmark_residual_pub.publish(Float64(data=float(rms)))
-        self.landmark_matches_pub.publish(Int32(data=int(count)))
-        self.geometric_last_valid_time = now.nanoseconds * 1e-9
-        self.get_logger().info(
-            f'Geometric pose: x={xy[0]:.2f}, y={xy[1]:.2f}, '
-            f'yaw={math.degrees(theta):.1f} deg, matched={count}, rms={rms:.3f}m',
-            throttle_duration_sec=2.0)
-
-    def on_reset_request(self, msg):
-        """Apply only a recent, independently validated cylinder+mag pose.
-
-        This node is sole owner of EKF X/P and map->odom. A request must match
-        the latest accepted geometric pose, so arbitrary external pose messages
-        do not reset localization. This is a ROS topic, not an authenticated API:
-        use only in a trusted simulation ROS graph.
-        """
-        if msg.header.frame_id != 'map' or self.current_odom is None:
-            return
-        if self.last_valid_geometric_pose is None or self.geometric_last_valid_time is None:
-            return
-        now = self.get_clock().now().nanoseconds * 1e-9
-        if not (0 <= now - self.geometric_last_valid_time <= float(self.get_parameter('reset_max_age_s').value)):
-            return
-        request_t = msg_time(msg.header.stamp)
-        if not (0 <= now - request_t <= float(self.get_parameter('reset_max_age_s').value)):
-            return
-        refs = [p for p in self.recent_geometric_poses
-                if abs(msg_time(p.header.stamp) - request_t) <= 1e-5]
-        if not refs:
-            return
-        if self.last_reset_request_stamp is not None and request_t == self.last_reset_request_stamp:
-            return
-        ref = refs[-1]
-        x = float(ref.pose.pose.position.x)
-        y = float(ref.pose.pose.position.y)
-        th = yaw(ref.pose.pose.orientation)
-        rx = float(msg.pose.pose.position.x)
-        ry = float(msg.pose.pose.position.y)
-        rth = yaw(msg.pose.pose.orientation)
-        if not all(math.isfinite(v) for v in (x, y, th, rx, ry, rth)):
-            return
-        if math.hypot(x-rx,y-ry) > float(self.get_parameter('reset_max_geometric_difference_m').value):
-            return
-        if abs(wrap(th-rth)) > float(self.get_parameter('reset_max_heading_difference_rad').value):
-            return
-        c = ref.pose.covariance
-        sx = math.sqrt(max(0.,float(c[0])))
-        sy = math.sqrt(max(0.,float(c[7])))
-        if max(sx,sy) > float(self.get_parameter('reset_max_position_std_m').value):
-            return
-        # Reset EKF estimate and covariance. The geometric pose already includes
-        # magnetometer heading. Odometry baseline is unchanged so future deltas
-        # propagate from the corrected map pose without integrating twice.
-        self.X = np.array([x, y, th],dtype=float)
-        self.P = np.diag([max(float(c[0]), 0.05**2),
-                          max(float(c[7]), 0.05**2),
-                          max(float(c[35]), 0.06**2)])
-        self.last_reset_request_stamp = request_t
-        self.last_landmark_fusion.clear()
-        self.publish_estimate()
-        ack = PoseWithCovarianceStamped()
-        ack.header.frame_id = 'map'
-        ack.header.stamp = self.get_clock().now().to_msg()
-        ack.pose.pose.position.x = x
-        ack.pose.pose.position.y = y
-        ack.pose.pose.orientation.z = math.sin(th/2)
-        ack.pose.pose.orientation.w = math.cos(th/2)
-        ack.pose.covariance = ref.pose.covariance
-        self.reset_ack_pub.publish(ack)
-        self.get_logger().warn(
-            f'Applied validated geometric EKF reset: ({x:.2f}, {y:.2f}, {th:.3f} rad)')
 
     def publish_estimate(self):
         if self.current_odom is None:

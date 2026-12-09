@@ -1,4 +1,3 @@
-
 cmake_minimum_required(VERSION 3.8)
 
 project(retreival_robot)
@@ -21,36 +20,15 @@ find_package(ament_cmake REQUIRED)
 # Install Python executable nodes
 # ==========================================
 
-install(
-  PROGRAMS
-
-    # Cylinder perception
-    cylinder_perception_pkg/cylinder_perception/cylinder_detector.py
-
-    # Wheel odometry
-    odometry/simple_odometry.py
-
-    # Occupancy map publisher
-    navigation/map_publisher.py
-
-    # EKF landmark localization
-    navigation/landmark_localizer.py
-
-    # Localization failure detection supervisor
-    navigation/localization_supervisor.py
-
-    # A* motion planner
-    navigation/motion_planner.py
-
-    # Path-following navigation
-    navigation/navigator.py
-
-    # Automatic navigation goal assignment
-    navigation/startup_goal.py
-
+install(PROGRAMS
+  navigation/motion_planner.py
+  navigation/navigator.py
+  navigation/landmark_localizer.py
+  navigation/ball_detector_cnn.py
+  navigation/retrieval_navigation.py
+  navigation/retrieval_task_sequencer.py
   DESTINATION lib/${PROJECT_NAME}
 )
-
 # ==========================================
 # Install package resources
 # ==========================================

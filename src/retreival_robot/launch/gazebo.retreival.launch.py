@@ -248,9 +248,7 @@ def generate_launch_description():
     # ======================================================
 
     return LaunchDescription([
-        software_rendering,
-        mesa_gl_version,
-        mesa_glsl_version,
+      
         gazebo_resource_path,
 
         gazebo,
